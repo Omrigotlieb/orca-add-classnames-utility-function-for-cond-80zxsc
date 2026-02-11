@@ -138,6 +138,13 @@ describe('classNames', () => {
       expect(classNames('1', '2', '3')).toBe('1 2 3');
     });
 
+    it('should convert number primitives to strings', () => {
+      expect(classNames(1, 2, 3)).toBe('1 2 3');
+      expect(classNames('foo', 42, 'bar')).toBe('foo 42 bar');
+      expect(classNames(0)).toBe('');  // 0 is falsy
+      expect(classNames(123)).toBe('123');
+    });
+
     it('should trim extra whitespace', () => {
       expect(classNames('  foo  ', '  bar  ')).toBe('foo bar');
     });
